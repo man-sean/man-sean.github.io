@@ -39,6 +39,8 @@ date: 2026-02-02
 ---
 ```
 
+List authors in publication order, separated by commas. To link a co-author’s name on every paper, add their name and personal homepage to `_data/coauthor_sites.yml`. Names without an entry remain plain text.
+
 Optional fields used by the homepage:
 ```
 excerpt: "1–2 sentence summary."

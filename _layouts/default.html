@@ -70,7 +70,19 @@
             <td class="paper-content" style="padding:2.5%;width:75%;vertical-align:middle">
               <h3>{{post.title}}{% if post.award %} 🏅{% endif %}</h3>
               <br>
-              {{ post.authors | replace: "Sean Man", "<span class='author-me'>Sean Man</span>" }}
+              {% assign authors = post.authors | split: ',' %}
+              {% for author in authors -%}
+                {%- assign name = author | strip -%}
+                {%- assign url = site.data.coauthor_sites[name] -%}
+                {%- if name == site.name -%}
+                  <span class="author-me">{{ name | escape }}</span>
+                {%- elsif url -%}
+                  <a href="{{ url | escape }}">{{ name | escape }}</a>
+                {%- else -%}
+                  {{ name | escape }}
+                {%- endif -%}
+                {%- unless forloop.last %}, {% endunless -%}
+              {%- endfor %}
 
               <br>
               <em>{{post.venue}}</em>
